@@ -1,0 +1,21 @@
+# Everything a build writes (make clean removes it)
+/build/
+/iso_launcher/build/
+
+# The XODK SDK release the first make downloads
+/third_party/xodk_sdk/
+
+# This machine's settings and notes (its console, another SDK)
+/local.mk
+/iso_launcher/local.mk
+/WORKLOG.md
+
+# Screenshots and logs from test runs
+/captures/
+*.log
+
+# Editor leftovers
+.vscode/
+.idea/
+*.swp
+*~
