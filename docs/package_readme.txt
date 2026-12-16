@@ -7,6 +7,7 @@ WHAT'S IN THIS FOLDER
   Brick_and_Mortal.iso   THE GAME: a disc image of it.
   default.xbe            The ISO launcher, NOT the game. It mounts the ISO
                          next to it as the DVD drive and starts the game.
+  _resources/artwork/    Dashboard covers. Keep _resources beside default.xbe.
   README.txt             This file.
 
 PLAY IT IN XEMU
@@ -32,4 +33,11 @@ CONTROLS
   Y           potion         RT     Ember Burst
   START       pause; on the title screen, the menu
 
-Released under the Unlicense.
+The game is released under the Unlicense.
+
+DASHBOARD COVER
+
+  Title screen and Ember King gameplay from Brick & Mortal.
+  Xbox case frame (bg2.png) by Team Resurgent and Darkone83:
+  https://github.com/Team-Resurgent/Xbox-Cover-Art-Builder
+  Covers distributed under GPLv3. See _resources/artwork/COPYING.txt.
