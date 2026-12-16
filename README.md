@@ -18,6 +18,7 @@ foundations are cracking. Go down, free the guardians, take back the four Corner
 Download `Brick_and_Mortal_v1.0.zip` from [Releases](https://github.com/kooscode/brick_and_mortal/releases/latest). It
 holds a `Brick & Mortal` folder with the game as a disc image (`Brick_and_Mortal.iso`), the ISO launcher
 (`default.xbe`, which is not the game itself) and a `README.txt`.
+Builds made with `make package` also include dashboard covers in `_resources/artwork/`.
 
 - **xemu:** load `Brick_and_Mortal.iso` with Machine > Load Disc; the launcher is not needed. For 720p, set the AV pack
   to HDTV and turn the HD modes on in the dashboard.
@@ -124,7 +125,7 @@ sound and song is made by the code when it starts.
 | Look | How |
 |---|---|
 | Bump-mapped, per-pixel lit walls with specular glints | all eight combiner stages: the hero's lantern (N.L), a half vector normalized per pixel through a cube map (N.H to the 16th), a key light in texture space, baked coloured light and fog |
-| Real shadows | a 256² depth map from the lantern (ARB_shadow), read inside the same combiner pass |
+| Real shadows | a 256Â² depth map from the lantern (ARB_shadow), read inside the same combiner pass |
 | Water that mirrors the room | the scene mirrored into a render target, cut at the water by `glClipPlane`, read through rippling offsets (texture shader `OFFSET_TEXTURE_2D_NV`), Fresnel-mixed with the lit water |
 | Churning lava and glowing cracks | the same offset texture shader, brightened in the combiners; bloom on everything that glows |
 | Shiny characters | the vertex program reflects the eye ray into a world-space cube map; bump mapping from the atlas's normal map |
@@ -161,7 +162,7 @@ checks its SHA-256 and unpacks it into `third_party/xodk_sdk`. XODK needs LLVM 2
 | Command | What it does |
 |---|---|
 | `make` | the game: `build/xbox/default.xbe` |
-| `make package` | the release zip: `build/package/Brick_and_Mortal_v1.0.zip` (the ISO, its launcher and a README.txt) |
+| `make package` | the release zip: `build/package/Brick_and_Mortal_v1.0.zip` (the ISO, launcher, dashboard covers and README.txt) |
 | `make run` | sends the game to the console named in `local.mk` (`xodk discover --save`) and starts it |
 | `make BRICK_AND_MORTAL_AUTOPLAY=yes` | a bot plays every floor by itself |
 | `make BRICK_AND_MORTAL_START_FLOOR=N` | runs start on floor N, with gear to match |
@@ -194,6 +195,16 @@ $\color{#39FF14}\textbf{Made possible by OXOS.}$ The game was built and tested o
 [OXOS](https://github.com/kooscode/oxos), the open-source Xbox kernel. Its serial kernel sends the game's debug output
 to the PC, its dashboard's FTP server takes each new build with no one at the console, and its virtual disc device lets
 the launcher play the game from an ISO on the hard disk. Thank you, OXOS!
+
+## Dashboard cover
+
+<img src="artwork/poster_small.jpg" width="180" alt="Brick & Mortal Xbox cover showing the Ember King fight">
+
+Keep `_resources` beside `default.xbe` for dashboards that use `poster.jpg` and `poster_small.jpg`.
+The cover pairs the [title screen](docs/images/title.jpg) with the [Ember King fight](docs/images/ember_king_fight.jpg).
+Thanks to **Team Resurgent and Darkone83** for the [Xbox Cover Art Builder](https://github.com/Team-Resurgent/Xbox-Cover-Art-Builder)
+[case frame](https://github.com/Team-Resurgent/Xbox-Cover-Art-Builder/blob/73a28aff44cfc698f33315c4c954dc0e11c20939/bg2.png).
+The dashboard covers are distributed separately under [GPLv3](artwork/COPYING.txt).
 
 ## License
 

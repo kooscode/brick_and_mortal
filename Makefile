@@ -43,8 +43,8 @@ endif
 include $(XODK_SDK)/xodk.mk
 
 # make package: the release, build/package/Brick_and_Mortal_v$(VERSION).zip, holding the folder "Brick & Mortal" with
-# the disc image (Brick_and_Mortal.iso), its launcher as default.xbe and a README.txt (docs/package_readme.txt, with
-# Windows line ends) saying which is the game. Copy that folder anywhere on the console and start it from the dashboard:
+# the disc image (Brick_and_Mortal.iso), its launcher as default.xbe, dashboard artwork and a README.txt from
+# docs/package_readme.txt with Windows line ends. Copy the folder to the console and start it from the dashboard:
 # the launcher mounts the image as the DVD drive (the BIOS's virtual disc device, as OXOS has) and starts the game.
 # The ISO is named here: the SDK's own name would hold the title's "&", which the shell splits. It gets a folder of its
 # own: the SDK empties the ISO's folder before writing it.
@@ -54,7 +54,8 @@ PACKAGE_ISO := $(CURDIR)/build/disc/Brick_and_Mortal.iso
 package: all
 	$(MAKE) iso ISO=$(PACKAGE_ISO)
 	$(MAKE) -C iso_launcher
-	rm -rf build/package && mkdir -p "build/package/Brick & Mortal"
+	rm -rf build/package && mkdir -p "build/package/Brick & Mortal/_resources/artwork"
 	cp $(PACKAGE_ISO) iso_launcher/build/xbox/default.xbe "build/package/Brick & Mortal/"
+	cp artwork/poster.jpg artwork/poster_small.jpg artwork/COPYING.txt "build/package/Brick & Mortal/_resources/artwork/"
 	sed 's/$$/\r/' docs/package_readme.txt > "build/package/Brick & Mortal/README.txt"
 	cd build/package && zip -q -r -X Brick_and_Mortal_v$(VERSION).zip "Brick & Mortal"
